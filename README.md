@@ -187,8 +187,7 @@ cursor.execute("""
     WHERE country_code = 'CL' 
     AND (
         LOWER(locality) LIKE '%santiago%' 
-        OR LOWER(name) LIKE '%santiago%'
-        OR LOWER(name) LIKE '%higgins%'
+        OR LOWER(locality) LIKE '%higgins%'
     );
 """)
 ```

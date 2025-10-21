@@ -101,6 +101,7 @@ def get_country_iso_codes(**context):
         # En caso de error, usar lista básica
         return ['CL', 'AR', 'BR', 'CO', 'PE']
 
+# Creación de tablas
 def create_all_tables(**context):
     """
     Crea todas las tablas necesarias para el pipeline de OpenAQ
@@ -273,6 +274,7 @@ def extract_countries(**context):
         logging.error(f"Error al extraer países: {str(e)}")
         raise
 
+# Consulta y Descarga Países
 def extract_locations(**context):
     """Extrae ubicaciones de medición de la API de OpenAQ filtrando por país (ISO)"""
     try:
@@ -356,6 +358,7 @@ def extract_locations(**context):
         logging.error(f"Error al extraer ubicaciones: {str(e)}")
         raise
 
+# Carga Países en PostgreSQL
 def load_countries(**context):
     """Carga datos de países en PostgreSQL"""
     try:
@@ -415,6 +418,7 @@ def load_countries(**context):
         logging.error(f"Error al cargar países: {str(e)}")
         raise
 
+# Carga Ubicaciones en PostgreSQL
 def load_locations(**context):
     """Carga datos de ubicaciones en PostgreSQL"""
     try:
@@ -513,6 +517,7 @@ def load_locations(**context):
         logging.error(f"Error al cargar ubicaciones: {str(e)}")
         raise
 
+# Selecciona los Sensores de Santiago de Chile
 def get_santiago_sensors(**context):
     """Obtiene los IDs de sensores para Santiago de Chile desde la base de datos"""
     try:
@@ -577,6 +582,7 @@ def get_santiago_sensors(**context):
         logging.error(f"Error obteniendo sensores de Santiago: {str(e)}")
         raise
 
+# Extracción de Mediciones de Sensores desde API
 def extract_measurements(**context):
     """Extrae mediciones de sensores de Santiago de Chile"""
     try:
